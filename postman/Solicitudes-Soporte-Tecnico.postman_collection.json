@@ -1,0 +1,157 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "name": "Solicitudes de Soporte Técnico",
+    "description": "Colección de pruebas para el Sistema de Gestión de Solicitudes de Soporte Técnico. Servidor: http://localhost:8080",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Registrar una solicitud válida",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"asunto\": \"Computadora no enciende\",\n  \"descripcion\": \"El equipo del área de ventas no enciende desde esta mañana.\",\n  \"estado\": \"PENDIENTE\",\n  \"nombreCliente\": \"María López\",\n  \"correoCliente\": \"maria.lopez@empresa.com\",\n  \"nombreTecnico\": \"Carlos Pérez\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/solicitudes",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "solicitudes"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. Listar todas las solicitudes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/solicitudes",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "solicitudes"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Consultar solicitud existente (ID 1)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/solicitudes/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "solicitudes", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Consultar solicitud inexistente (espera 404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/solicitudes/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "solicitudes", "999"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. Actualizar solicitud existente (ID 1)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"asunto\": \"Computadora no enciende - ACTUALIZADO\",\n  \"descripcion\": \"Se revisó el equipo y se detectó falla en la fuente de poder.\",\n  \"estado\": \"EN_PROCESO\",\n  \"nombreCliente\": \"María López\",\n  \"correoCliente\": \"maria.lopez@empresa.com\",\n  \"nombreTecnico\": \"Carlos Pérez\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/solicitudes/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "solicitudes", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. Registrar solicitud con datos inválidos (espera 400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"asunto\": \"\",\n  \"descripcion\": \"\",\n  \"estado\": \"INVALIDO\",\n  \"nombreCliente\": \"\",\n  \"correoCliente\": \"correo-sin-formato\",\n  \"nombreTecnico\": \"\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/solicitudes",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "solicitudes"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7. Eliminar solicitud existente (ID 1) - espera 204",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/solicitudes/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "solicitudes", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "8. Eliminar solicitud inexistente (espera 404)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/solicitudes/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "solicitudes", "999"]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Archivos compilados de Maven
+target/
+
+# Archivos temporales
+*.log
+
+# Configuración personal de IntelliJ
+.idea/
+*.iml
+
+# Configuración personal de VS Code
+.vscode/
